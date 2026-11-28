@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>⚡ Realistic Solar & Bijli Pro Studio (India / UP)</title>
+  <title>⚡ Realistic Solar & Bijli Pro Studio</title>
   <style>
     :root {
       --bg: #060b19;
@@ -46,10 +46,17 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
     .badge {
-      background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #4ade80; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
     }
+    .reset-btn {
+      background: rgba(244, 63, 94, 0.15); border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fda4af; padding: 6px 12px; border-radius: 999px; font-size: 12px;
+      font-weight: 700; cursor: pointer;
+    }
+    .reset-btn:hover { background: rgba(244, 63, 94, 0.25); }
     .sec-head {
       font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.8px;
       color: var(--cyan); font-weight: 700; margin: 16px 0 10px;
@@ -139,9 +146,12 @@
     <div class="header">
       <div>
         <h1>⚡ Realistic Solar & Bijli Pro Studio</h1>
-        <p>UP / India realistic rules: Fixed charges, PM Surya Ghar + State Subsidy & Degradation ke saath</p>
+        <p>Pehle apni units aur rate daalein — uske baad real-time calculation aayegi</p>
       </div>
-      <div class="badge" id="systemBadge">Active: 3 kW On-Grid</div>
+      <div class="header-actions">
+        <div class="badge" id="systemBadge">System: Not Set</div>
+        <button class="reset-btn" onclick="resetAll()">↺ Reset (0)</button>
+      </div>
     </div>
 
     <!-- LEFT PANEL -->
@@ -157,9 +167,9 @@
         <div class="control">
           <div class="control-top">
             <span>Monthly Bijli Bill Units (kWh)</span>
-            <span class="val-pill" id="lblUnits">350 kWh</span>
+            <span class="val-pill" id="lblUnits">0 kWh</span>
           </div>
-          <input type="range" id="directUnits" min="50" max="1500" step="10" value="350" oninput="calc()" />
+          <input type="range" id="directUnits" min="0" max="1500" step="10" value="0" oninput="calc()" />
         </div>
       </div>
 
@@ -168,30 +178,30 @@
         <div class="control">
           <div class="control-top">
             <span>💧 1.5 HP Water Pump (~1.12 kW)</span>
-            <span class="val-pill" id="lblPump">1.0 hr/day</span>
+            <span class="val-pill" id="lblPump">0.0 hr/day</span>
           </div>
-          <input type="range" id="pumpHrs" min="0" max="6" step="0.5" value="1" oninput="calc()" />
+          <input type="range" id="pumpHrs" min="0" max="6" step="0.5" value="0" oninput="calc()" />
         </div>
         <div class="control">
           <div class="control-top">
             <span>❄️ 1.5 Ton Inverter AC (~1.4 kW avg)</span>
-            <span class="val-pill" id="lblAc">2.0 hrs/day</span>
+            <span class="val-pill" id="lblAc">0.0 hrs/day</span>
           </div>
-          <input type="range" id="acHrs" min="0" max="16" step="0.5" value="2" oninput="calc()" />
+          <input type="range" id="acHrs" min="0" max="16" step="0.5" value="0" oninput="calc()" />
         </div>
         <div class="control">
           <div class="control-top">
             <span>🌀 3 Fans + LED Lights (~0.28 kW)</span>
-            <span class="val-pill" id="lblFan">10 hrs/day</span>
+            <span class="val-pill" id="lblFan">0 hrs/day</span>
           </div>
-          <input type="range" id="fanHrs" min="0" max="24" step="1" value="10" oninput="calc()" />
+          <input type="range" id="fanHrs" min="0" max="24" step="1" value="0" oninput="calc()" />
         </div>
         <div class="control">
           <div class="control-top">
-            <span>🧊 Fridge + Wi-Fi + TV (~1.8 kWh/day)</span>
-            <span class="val-pill" id="lblBase">54 kWh/mo</span>
+            <span>🧊 Fridge + Wi-Fi + TV (kWh/mo)</span>
+            <span class="val-pill" id="lblBase">0 kWh/mo</span>
           </div>
-          <input type="range" id="baseFixed" min="0" max="150" step="6" value="54" oninput="calc()" />
+          <input type="range" id="baseFixed" min="0" max="150" step="5" value="0" oninput="calc()" />
         </div>
       </div>
 
@@ -199,16 +209,16 @@
         <div class="control">
           <div class="control-top">
             <span>Energy Rate (₹/unit)</span>
-            <span class="val-pill" id="lblRate">₹6.5</span>
+            <span class="val-pill" id="lblRate">₹0.0</span>
           </div>
-          <input type="range" id="rate" min="4" max="12" step="0.5" value="6.5" oninput="calc()" />
+          <input type="range" id="rate" min="0" max="12" step="0.5" value="0" oninput="calc()" />
         </div>
         <div class="control">
           <div class="control-top">
             <span>Fixed Charge (₹/kW/mo)</span>
-            <span class="val-pill" id="lblFixed">₹110</span>
+            <span class="val-pill" id="lblFixed">₹0</span>
           </div>
-          <input type="range" id="fixedRate" min="0" max="250" step="10" value="110" oninput="calc()" />
+          <input type="range" id="fixedRate" min="0" max="250" step="10" value="0" oninput="calc()" />
         </div>
       </div>
 
@@ -231,12 +241,12 @@
           <select id="scheme" onchange="calc()">
             <option value="up" selected>PM Surya Ghar + UP State</option>
             <option value="central">Only Central (PM Surya Ghar)</option>
-            <option value="none">No Subsidy (Commercial/Other)</option>
+            <option value="none">No Subsidy</option>
           </select>
         </div>
         <div>
           <div class="control-top"><span>Shadow-Free Roof (sq.ft)</span></div>
-          <input type="number" class="num-input" id="roofArea" value="600" oninput="calc()" />
+          <input type="number" class="num-input" id="roofArea" value="0" min="0" oninput="calc()" />
         </div>
       </div>
     </div>
@@ -259,7 +269,7 @@
         <div class="stat-box">
           <div class="stat-label">Year-1 Energy Bachat</div>
           <div class="stat-num cyan" id="yearlySave">₹0</div>
-          <div class="stat-sub" id="paybackSub">Real Payback: 0 Saal</div>
+          <div class="stat-sub" id="paybackSub">Real Payback: —</div>
         </div>
         <div class="stat-box glow">
           <div class="stat-label">25-Saal Realistic Net Profit</div>
@@ -276,12 +286,12 @@
         <div class="track">
           <div class="fill-solar" id="coverageBar" style="width: 0%;"></div>
         </div>
-        <div class="stat-sub" style="margin-top:6px;" id="genInfo"></div>
+        <div class="stat-sub" style="margin-top:6px;" id="genInfo">Units aur rate daalein.</div>
       </div>
 
       <div class="detail-list">
-        <div class="d-row"><span>Recommended Size (By Load):</span> <strong id="recKwText">0 kW</strong></div>
-        <div class="d-row"><span>Selected Solar Capacity:</span> <strong style="color:#38bdf8;" id="selKwText">0 kW On-Grid</strong></div>
+        <div class="d-row"><span>Recommended Size (By Load):</span> <strong id="recKwText">—</strong></div>
+        <div class="d-row"><span>Selected Solar Capacity:</span> <strong style="color:#38bdf8;" id="selKwText">—</strong></div>
         <div class="d-row"><span>Turnkey Market Cost (TOPCon/Bifacial):</span> <strong id="grossCost">₹0</strong></div>
         <div class="d-row"><span>Eligible Subsidy (Auto-Calculated):</span> <strong style="color:#fbbf24;" id="subText">- ₹0</strong></div>
         <div class="d-row"><span>Your Net Out-of-Pocket Cost:</span> <strong style="color:#4ade80;" id="netCost">₹0</strong></div>
@@ -317,20 +327,34 @@
       calc();
     }
 
+    function resetAll() {
+      document.getElementById('directUnits').value = 0;
+      document.getElementById('pumpHrs').value = 0;
+      document.getElementById('acHrs').value = 0;
+      document.getElementById('fanHrs').value = 0;
+      document.getElementById('baseFixed').value = 0;
+      document.getElementById('rate').value = 0;
+      document.getElementById('fixedRate').value = 0;
+      document.getElementById('roofArea').value = 0;
+      selectedKw = 'auto';
+      document.querySelectorAll('.kw-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      calc();
+    }
+
     function getCentralSubsidy(kw) {
       if (kw <= 0) return 0;
       if (kw === 1) return 30000;
       if (kw === 2) return 60000;
-      return 78000; // 3 kW se 10 kW tak capped at ₹78,000
+      return 78000;
     }
 
     function getUpStateSubsidy(kw) {
       if (kw <= 0) return 0;
-      return Math.min(30000, kw * 15000); // ₹15,000/kW up to ₹30,000 max
+      return Math.min(30000, kw * 15000);
     }
 
     function getTurnkeyCost(kw) {
-      // Realistic India turnkey pricing (ALMM TOPCon + earthing + ACDB/DCDB + structure)
+      if (kw <= 0) return 0;
       if (kw <= 2) return kw * 68000;
       if (kw <= 4) return kw * 63000;
       return kw * 58000;
@@ -345,7 +369,6 @@
       let totalUnits = 0;
       if (mode === 'bill') {
         totalUnits = parseFloat(document.getElementById('directUnits').value) || 0;
-        document.getElementById('lblUnits').innerText = totalUnits + ' kWh';
       } else {
         const pumpHrs = parseFloat(document.getElementById('pumpHrs').value) || 0;
         const acHrs = parseFloat(document.getElementById('acHrs').value) || 0;
@@ -360,95 +383,115 @@
         totalUnits = Math.round(((pumpHrs * 1.12) + (acHrs * 1.4) + (fanHrs * 0.28)) * 30 + baseFixed);
       }
 
+      document.getElementById('lblUnits').innerText = totalUnits + ' kWh';
       document.getElementById('lblRate').innerText = '₹' + rate.toFixed(1);
       document.getElementById('lblFixed').innerText = '₹' + fixedRate;
 
-      // North India realistic avg generation: ~115 to 120 units/kW/month (4 units/kW/day avg across seasons)
-      const recKw = Math.max(1, Math.ceil(totalUnits / 118));
+      const hasInput = totalUnits > 0 || rate > 0 || selectedKw !== 'auto' || fixedRate > 0;
+      const recKw = totalUnits > 0 ? Math.max(1, Math.ceil(totalUnits / 118)) : 0;
       const activeKw = selectedKw === 'auto' ? recKw : Number(selectedKw);
 
-      // Sanctioned load assumed at least equal to activeKw
-      const sanctionedKw = Math.max(2, activeKw);
+      const sanctionedKw = activeKw > 0 ? Math.max(2, activeKw) : 0;
       const monthlyFixedCharge = Math.round(sanctionedKw * fixedRate);
 
       const solarGenUnits = Math.round(activeKw * 118);
       const netGridUnits = Math.max(0, totalUnits - solarGenUnits);
 
-      const oldBill = Math.round((totalUnits * rate) + monthlyFixedCharge);
-      // Even when solar covers 100% units, monthly fixed demand charge still applies
-      const newBill = Math.round((netGridUnits * rate) + monthlyFixedCharge);
+      const oldBill = totalUnits > 0 ? Math.round((totalUnits * rate) + monthlyFixedCharge) : 0;
+      const newBill = (totalUnits > 0 || activeKw > 0) ? Math.round((netGridUnits * rate) + monthlyFixedCharge) : 0;
 
       const monthlySave = Math.max(0, oldBill - newBill);
       const yearlySave = monthlySave * 12;
 
       const grossCost = getTurnkeyCost(activeKw);
       let subsidy = 0;
-      if (scheme === 'up') subsidy = getCentralSubsidy(activeKw) + getUpStateSubsidy(activeKw);
-      else if (scheme === 'central') subsidy = getCentralSubsidy(activeKw);
+      if (activeKw > 0) {
+        if (scheme === 'up') subsidy = getCentralSubsidy(activeKw) + getUpStateSubsidy(activeKw);
+        else if (scheme === 'central') subsidy = getCentralSubsidy(activeKw);
+      }
 
       const netCost = Math.max(0, grossCost - subsidy);
-      const payback = yearlySave > 0 ? (netCost / yearlySave).toFixed(1) : 'N/A';
+      const payback = (yearlySave > 0 && netCost > 0) ? (netCost / yearlySave).toFixed(1) : '—';
 
-      // 25-year realistic cumulative savings with 0.6%/yr panel degradation & ₹30k inverter/O&M reserve
       let cumulative25 = 0;
       for (let yr = 0; yr < 25; yr++) {
-        const effFactor = Math.pow(0.994, yr);
-        cumulative25 += yearlySave * effFactor;
+        cumulative25 += yearlySave * Math.pow(0.994, yr);
       }
-      const inverterReserve = activeKw * 8000; // 1 inverter replacement in 25 yrs
-      const lifeProfit = Math.max(0, Math.round(cumulative25 - netCost - inverterReserve));
+      const inverterReserve = activeKw > 0 ? activeKw * 8000 : 0;
+      const lifeProfit = yearlySave > 0 ? Math.max(0, Math.round(cumulative25 - netCost - inverterReserve)) : 0;
 
-      const pct = totalUnits > 0 ? Math.min(100, Math.round((solarGenUnits / totalUnits) * 100)) : 100;
-      const reqRoof = activeKw * 95; // ~95 sq.ft/kW for modern 540W-580W TOPCon panels
+      const pct = totalUnits > 0 ? Math.min(100, Math.round((solarGenUnits / totalUnits) * 100)) : 0;
+      const reqRoof = activeKw * 95;
 
-      document.getElementById('systemBadge').innerText = `Active: ${activeKw} kW On-Grid`;
+      document.getElementById('systemBadge').innerText = activeKw > 0 ? `Active: ${activeKw} kW On-Grid` : 'System: Not Set';
       document.getElementById('oldBill').innerText = '₹' + oldBill.toLocaleString('en-IN');
       document.getElementById('totalUnitsSub').innerText = `${totalUnits} kWh load + ₹${monthlyFixedCharge} fixed`;
       document.getElementById('newBill').innerText = '₹' + newBill.toLocaleString('en-IN');
       document.getElementById('netUnitsSub').innerText = `${netGridUnits} grid units + ₹${monthlyFixedCharge} fixed`;
       document.getElementById('yearlySave').innerText = '₹' + yearlySave.toLocaleString('en-IN');
-      document.getElementById('paybackSub').innerText = payback === 'N/A' ? 'Payback: N/A' : `Real Payback: ~${payback} Saal`;
+      document.getElementById('paybackSub').innerText = payback === '—' ? 'Real Payback: —' : `Real Payback: ~${payback} Saal`;
       document.getElementById('lifeProfit').innerText = '₹' + lifeProfit.toLocaleString('en-IN');
 
       document.getElementById('coveragePct').innerText = pct + '%';
       document.getElementById('coverageBar').style.width = pct + '%';
-      document.getElementById('genInfo').innerText =
-        `${activeKw} kW TOPCon system ~${solarGenUnits} units/mahina banayega (Total khapat: ${totalUnits} units).`;
+      document.getElementById('genInfo').innerText = activeKw > 0
+        ? `${activeKw} kW TOPCon system ~${solarGenUnits} units/mahina banayega (Total khapat: ${totalUnits} units).`
+        : 'Pehle monthly units ya solar kW chunein tab generation dikhegi.';
 
-      document.getElementById('recKwText').innerText = recKw + ' kW On-Grid';
-      document.getElementById('selKwText').innerText = activeKw + ' kW On-Grid';
+      document.getElementById('recKwText').innerText = recKw > 0 ? recKw + ' kW On-Grid' : '—';
+      document.getElementById('selKwText').innerText = activeKw > 0 ? activeKw + ' kW On-Grid' : '—';
       document.getElementById('grossCost').innerText = '₹' + grossCost.toLocaleString('en-IN');
       document.getElementById('subText').innerText = '- ₹' + subsidy.toLocaleString('en-IN');
       document.getElementById('netCost').innerText = '₹' + netCost.toLocaleString('en-IN');
       document.getElementById('reqRoof').innerText = reqRoof + ' sq. ft.';
 
       const alertBox = document.getElementById('roofAlert');
-      if (roofArea >= reqRoof) {
+      if (!hasInput || activeKw === 0) {
+        alertBox.style.background = 'rgba(56, 189, 248, 0.1)';
+        alertBox.style.border = '1px solid rgba(56, 189, 248, 0.25)';
+        alertBox.style.color = '#bae6fd';
+        alertBox.innerText = 'ℹ Left side se apni units, rate aur roof area daalein — hisab apne aap update ho jayega.';
+      } else if (roofArea <= 0) {
+        alertBox.style.background = 'rgba(245, 158, 11, 0.14)';
+        alertBox.style.border = '1px solid rgba(245, 158, 11, 0.4)';
+        alertBox.style.color = '#fcd34d';
+        alertBox.innerText = `⚠ ${activeKw} kW ke liye ~${reqRoof} sq. ft. shadow-free jagah chahiye; abhi roof area 0 dala gaya hai.`;
+      } else if (roofArea >= reqRoof) {
         alertBox.style.background = 'rgba(34, 197, 94, 0.12)';
         alertBox.style.border = '1px solid rgba(34, 197, 94, 0.35)';
         alertBox.style.color = '#86efac';
-        alertBox.innerText = `✓ Roof Check Pass: ${roofArea} sq. ft. roof par ${activeKw} kW (~${reqRoof} sq. ft. TOPCon panels) walkway ke saath fit ho jayega.`;
+        alertBox.innerText = `✓ Roof Check Pass: ${roofArea} sq. ft. roof par ${activeKw} kW (~${reqRoof} sq. ft. TOPCon panels) fit ho jayega.`;
       } else {
         alertBox.style.background = 'rgba(245, 158, 11, 0.14)';
         alertBox.style.border = '1px solid rgba(245, 158, 11, 0.4)';
         alertBox.style.color = '#fcd34d';
-        alertBox.innerText = `⚠ Roof Space Alert: ${activeKw} kW ke liye ~${reqRoof} sq. ft. shadow-free space chahiye (abhi ${roofArea} sq. ft. hai).`;
+        alertBox.innerText = `⚠ Roof Space Alert: ${activeKw} kW ke liye ~${reqRoof} sq. ft. chahiye (abhi ${roofArea} sq. ft. hai).`;
       }
 
       lastSummary =
         `⚡ Realistic Solar & Bijli Report\n` +
-        `• System Size: ${activeKw} kW On-Grid (TOPCon)\n` +
+        `• System Size: ${activeKw > 0 ? activeKw + ' kW On-Grid (TOPCon)' : 'Not Selected'}\n` +
         `• Monthly Load: ${totalUnits} kWh | Solar Gen: ~${solarGenUnits} kWh\n` +
-        `• Purana Bill: ₹${oldBill.toLocaleString('en-IN')}/mo → Naya Bill: ₹${newBill.toLocaleString('en-IN')}/mo (inc. fixed charge)\n` +
+        `• Purana Bill: ₹${oldBill.toLocaleString('en-IN')}/mo → Naya Bill: ₹${newBill.toLocaleString('en-IN')}/mo\n` +
         `• Turnkey Cost: ₹${grossCost.toLocaleString('en-IN')} | Subsidy: ₹${subsidy.toLocaleString('en-IN')}\n` +
         `• Net Cost: ₹${netCost.toLocaleString('en-IN')} | Real Payback: ~${payback} Saal\n` +
         `• 25-Year Net Profit: ₹${lifeProfit.toLocaleString('en-IN')}`;
     }
 
-    function copyReport() {
-      navigator.clipboard.writeText(lastSummary);
+    async function copyReport() {
       const btn = document.getElementById('copyBtn');
-      btn.innerText = '✅ Realistic Report Copy Ho Gayi!';
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+        btn.innerText = '✅ Realistic Report Copy Ho Gayi!';
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = lastSummary;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.innerText = '✅ Realistic Report Copy Ho Gayi!';
+      }
       setTimeout(() => {
         btn.innerText = '📋 Realistic Report Copy Karein (WhatsApp Ready)';
       }, 2000);
