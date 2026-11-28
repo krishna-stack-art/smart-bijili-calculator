@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Bijli & Solar Calculator</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; padding: 20px;
+    }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 16px;
+      padding: 28px; max-width: 440px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #38bdf8; }
+    p.sub { margin: 0 0 20px; font-size: 13px; color: #94a3b8; }
+    label { display: block; margin-bottom: 6px; font-size: 14px; color: #cbd5e1; }
+    input, select {
+      width: 100%; padding: 11px 12px; margin-bottom: 16px; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px;
+    }
+    button {
+      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      background: #38bdf8; color: #0f172a; font-weight: 700; font-size: 15px; cursor: pointer;
+    }
+    button:hover { background: #7dd3fc; }
+    .result {
+      margin-top: 20px; padding: 16px; border-radius: 10px;
+      background: #0f172a; border-left: 4px solid #22c55e; display: none;
+    }
+    .row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 14px; }
+    .highlight { color: #22c55e; font-weight: 700; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⚡ Smart Bijli & Solar Estimator</h1>
+    <p class="sub">Apni monthly units daalein aur bill + solar saving dekhein</p>
+
+    <label>Mahine ki Khapat (Units / kWh)</label>
+    <input type="number" id="units" placeholder="Jaise: 350" value="350" />
+
+    <label>Per Unit Rate (₹)</label>
+    <input type="number" id="rate" placeholder="Jaise: 7" value="7" step="0.5" />
+
+    <button onclick="calculate()">Hisab Lagayein</button>
+
+    <div class="result" id="resultBox">
+      <div class="row"><span>Estimated Monthly Bill:</span> <strong id="monthlyBill">₹0</strong></div>
+      <div class="row"><span>Saal Bhar ka Kharch:</span> <strong id="yearlyBill">₹0</strong></div>
+      <div class="row"><span>Recommended Solar Size:</span> <strong id="solarSize">0 kW</strong></div>
+      <div class="row"><span>Solar se Saalana Bachat:</span> <span class="highlight" id="yearlySave">₹0</span></div>
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const units = parseFloat(document.getElementById('units').value) || 0;
+      const rate = parseFloat(document.getElementById('rate').value) || 0;
+
+      const monthly = units * rate;
+      const yearly = monthly * 12;
+      // 1 kW solar roughly 120 units/month banata hai
+      const recommendedKw = Math.max(1, Math.ceil(units / 120));
+      const saving = yearly * 0.85; // ~85% bill bachat
+
+      document.getElementById('monthlyBill').innerText = '₹' + monthly.toLocaleString('en-IN');
+      document.getElementById('yearlyBill').innerText = '₹' + yearly.toLocaleString('en-IN');
+      document.getElementById('solarSize').innerText = recommendedKw + ' kW On-Grid';
+      document.getElementById('yearlySave').innerText = '₹' + Math.round(saving).toLocaleString('en-IN');
+
+      document.getElementById('resultBox').style.display = 'block';
+    }
+    calculate();
+  </script>
+</body>
+</html>
