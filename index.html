@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Bijli & Solar Estimator v3</title>
+  <title>Smart Bijli & Solar Estimator v4</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
     body {
@@ -18,7 +18,7 @@
     p.sub { margin: 0 0 18px; font-size: 13px; color: #94a3b8; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     label { display: block; margin-bottom: 5px; font-size: 13px; color: #cbd5e1; }
-    input {
+    input, select {
       width: 100%; padding: 9px 11px; margin-bottom: 14px; border-radius: 8px;
       border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px;
     }
@@ -44,7 +44,7 @@
 <body>
   <div class="card">
     <h1>⚡ Smart Bijli & Solar Estimator</h1>
-    <p class="sub">Appliances, net-metering credit aur subsidy ke saath poora hisab</p>
+    <p class="sub">Appliances, net-metering credit, subsidy aur solar size badalne ka option</p>
 
     <div class="grid-2">
       <div>
@@ -77,7 +77,7 @@
       </div>
     </div>
 
-    <div class="section-title">Net-Metering & Subsidy Estimate</div>
+    <div class="section-title">Net-Metering, Subsidy & Solar Size</div>
     <div class="grid-2">
       <div>
         <label>Exported Units / Mahina</label>
@@ -89,6 +89,19 @@
       </div>
     </div>
 
+    <div>
+      <label>Solar Capacity (Change kar sakte hain)</label>
+      <select id="solarChoice" onchange="calculate()">
+        <option value="auto" selected>Auto (Recommended by Units)</option>
+        <option value="1">1 kW On-Grid</option>
+        <option value="2">2 kW On-Grid</option>
+        <option value="3">3 kW On-Grid</option>
+        <option value="4">4 kW On-Grid</option>
+        <option value="5">5 kW On-Grid</option>
+        <option value="6">6 kW On-Grid</option>
+      </select>
+    </div>
+
     <button onclick="calculate()">Hisab Lagayein</button>
 
     <div class="result" id="resultBox">
@@ -96,7 +109,8 @@
       <div class="row"><span>Net Metered Units (After Export):</span> <strong class="accent" id="netUnits">0 kWh</strong></div>
       <div class="row"><span>Purana Monthly Bill:</span> <strong id="oldBill">₹0</strong></div>
       <div class="row"><span>Net-Metering Ke Baad Bill:</span> <span class="highlight" id="newBill">₹0</span></div>
-      <div class="row"><span>Recommended Solar:</span> <strong id="solarSize">0 kW</strong></div>
+      <div class="row"><span>Recommended Solar:</span> <strong id="recSolarSize">0 kW</strong></div>
+      <div class="row"><span>Active / Selected Solar:</span> <strong class="accent" id="activeSolarSize">0 kW</strong></div>
       <div class="row"><span>Required Roof Space:</span> <strong id="neededRoof">0 sq. ft.</strong></div>
       <div class="row"><span>Solar se Saalana Bachat:</span> <span class="highlight" id="yearlySave">₹0</span></div>
       <div class="row"><span>Net Cost (Subsidy Ke Baad):</span> <strong id="netCost">₹0</strong></div>
@@ -115,6 +129,7 @@
       const roofArea = parseFloat(document.getElementById('roofArea').value) || 0;
       const exportUnits = parseFloat(document.getElementById('exportUnits').value) || 0;
       const subsidyAmt = parseFloat(document.getElementById('subsidyAmt').value) || 0;
+      const solarChoice = document.getElementById('solarChoice').value;
 
       // 30-day monthly appliance consumption
       const applianceUnits = ((pumpHrs * 1.1) + (acHrs * 1.5) + (fanHrs * 0.4)) * 30;
@@ -126,10 +141,13 @@
       const monthlySavings = Math.max(0, oldBill - newBill);
       const yearlySave = monthlySavings * 12;
 
-      // Thumb rules: 1 kW ~ 120 units/month, ~100 sq. ft. shadow-free space, ~₹65,000 gross per kW
-      const kw = Math.max(1, Math.ceil(totalUnits / 120));
-      const neededRoof = kw * 100;
-      const grossCost = kw * 65000;
+      // Recommended kW (1 kW ~ 120 units/month)
+      const recKw = Math.max(1, Math.ceil(totalUnits / 120));
+      // Active kW: ya toh auto recommended ya user ne dropdown se jo chuna
+      const activeKw = solarChoice === 'auto' ? recKw : parseFloat(solarChoice);
+
+      const neededRoof = activeKw * 100;
+      const grossCost = activeKw * 65000;
       const netCost = Math.max(0, grossCost - subsidyAmt);
       const paybackYears = yearlySave > 0 ? (netCost / yearlySave).toFixed(1) : 'N/A';
 
@@ -137,7 +155,8 @@
       document.getElementById('netUnits').innerText = netUnits.toLocaleString('en-IN') + ' kWh';
       document.getElementById('oldBill').innerText = '₹' + oldBill.toLocaleString('en-IN');
       document.getElementById('newBill').innerText = '₹' + newBill.toLocaleString('en-IN');
-      document.getElementById('solarSize').innerText = kw + ' kW On-Grid';
+      document.getElementById('recSolarSize').innerText = recKw + ' kW On-Grid';
+      document.getElementById('activeSolarSize').innerText = activeKw + ' kW On-Grid';
       document.getElementById('neededRoof').innerText = neededRoof + ' sq. ft.';
       document.getElementById('yearlySave').innerText = '₹' + yearlySave.toLocaleString('en-IN');
       document.getElementById('netCost').innerText = '₹' + netCost.toLocaleString('en-IN');
@@ -146,10 +165,10 @@
       const statusEl = document.getElementById('roofStatus');
       if (roofArea >= neededRoof) {
         statusEl.style.color = '#4ade80';
-        statusEl.innerText = `✓ Aapki ${roofArea} sq. ft. jagah mein ${kw} kW ke liye lagbhag ${neededRoof} sq. ft. space kaafi hai. (Note: Fixed charges & DISCOM billing rules alag ho sakte hain.)`;
+        statusEl.innerText = `✓ Aapki ${roofArea} sq. ft. jagah mein ${activeKw} kW ke liye lagbhag ${neededRoof} sq. ft. space kaafi hai.`;
       } else {
         statusEl.style.color = '#fbbf24';
-        statusEl.innerText = `⚠ ${kw} kW ke liye lagbhag ${neededRoof} sq. ft. space chahiye; abhi ${roofArea} sq. ft. diya gaya hai.`;
+        statusEl.innerText = `⚠ ${activeKw} kW ke liye lagbhag ${neededRoof} sq. ft. space chahiye; abhi ${roofArea} sq. ft. diya gaya hai.`;
       }
     }
     calculate();
